@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Aclon Hub</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -466,6 +467,120 @@ body.app-active .hub{max-width:none;min-height:100vh;border-radius:0;box-shadow:
   #relatorioPrintContainer,#relatorioPrintContainer *{visibility:visible;}
   #relatorioPrintContainer.active{position:absolute;left:0;top:0;width:100%;display:block !important;}
 }
+/* ═══ ACLON HUB — NOVA IDENTIDADE (override) ═══ */
+:root{--brand:#17172F;--brand-dark:#17172F;--brand-light:#792CF5;--brand-tint:#F0E9FE;--prod:#792CF5;--prod-bg:#F0E9FE;--prod-dark:#17172F;--violet:#792CF5;--violet-bg:#F0E9FE;
+ --bg2:#F7F7FC;--bg3:#EFEFF7;--text:#25253B;--text2:#77778C;--text3:#A5A5B8;--border:#EAEAF2;--border2:#DADAE8;}
+body{background:#F7F7FC;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+body:not(.app-active){padding:0;display:block;}
+body:not(.app-active) .hub{max-width:none;min-height:100vh;border-radius:0;box-shadow:none;background:#fff;overflow:hidden;}
+.app-main{background:#F7F7FC;}
+.app-main .content{max-width:1280px;}
+.btn-primary{background:var(--grad);color:#fff;border:none;}
+.btn-primary:hover{filter:brightness(1.06);opacity:1;}
+.tb{position:sticky;top:0;z-index:5}
+.tb-r .chip{font-size:12px;font-weight:600;color:var(--cz);border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 12px}
+.ib{cursor:pointer}
+.ib i.off{display:none}
+.mkt-panel>.pg-pad{padding:1.6rem}
+.pg-h{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap}
+.pg-h h1{font-size:24px;font-weight:800;color:var(--mar);letter-spacing:-.5px}
+.pg-h p{font-size:13.5px;color:var(--cz);margin-top:3px}
+
+:root{--tq:#22CDB5;--rx:#792CF5;--az2:#55A9E9;--mar:#17172F;--grad:linear-gradient(90deg,#22CDB5,#55A9E9,#792CF5);--fundo:#F7F7FC;--bd:#EAEAF2;--cz:#77778C;--tx:#25253B;
+ --bg:#fff;--bg2:#F7F7FC;--bg3:#EFEFF7;--text:#25253B;--text2:#77778C;--text3:#A5A5B8;--border:#EAEAF2;--border2:#DADAE8;}
+.login-screen{display:flex;min-height:100vh;padding:0;background:#fff;position:relative;overflow:hidden;align-items:stretch;justify-content:stretch;flex-direction:row;}
+.lg-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+.lg-left{flex:1.1;display:flex;flex-direction:column;justify-content:center;padding:4rem 5rem;position:relative;z-index:1}
+.lg-right{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;z-index:1;background:var(--fundo)}
+.lg-logo{width:54px;height:54px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:1.6rem;box-shadow:0 8px 24px rgba(121,44,245,.25)}
+.lg-title{font-size:46px;font-weight:800;letter-spacing:-1.5px;color:var(--mar);line-height:1}
+.lg-sub{font-size:20px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:.5rem 0 1rem}
+.lg-bar{height:4px;width:96px;border-radius:4px;background:var(--grad);margin-bottom:1.4rem}
+.lg-desc{font-size:15px;color:var(--cz);max-width:380px;line-height:1.6}
+.lg-card{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:2.2rem;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(23,23,47,.08)}
+.lg-card h2{font-size:22px;font-weight:700;color:var(--mar)}
+.lg-card p.s{font-size:13px;color:var(--cz);margin:.3rem 0 1.4rem}
+.lg-card label{font-size:12px;font-weight:600;color:var(--tx);display:block;margin-bottom:6px}
+.lg-f{position:relative;margin-bottom:1rem}
+.lg-f input{width:100%;padding:12px 40px 12px 40px;border:1px solid var(--bd);border-radius:12px;font-size:14px;outline:none;background:#fff;color:var(--tx);font-family:inherit}
+.lg-f input:focus{border-color:var(--tq);box-shadow:0 0 0 3px rgba(34,205,181,.15)}
+.lg-f svg.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--cz);fill:none;stroke-width:1.8}
+.lg-f .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:2px;display:flex}
+.lg-f .eye svg{width:17px;height:17px;stroke:var(--cz);fill:none;stroke-width:1.8}
+.lg-chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--cz);margin:.2rem 0 1.2rem;cursor:pointer}
+.lg-chk input{accent-color:var(--rx);width:15px;height:15px}
+.lg-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(121,44,245,.25)}
+.lg-btn:hover{filter:brightness(1.05)}
+.login-error{font-size:13px;color:#d33;margin-top:.8rem;text-align:center;display:none}
+.sb{width:248px;background:#fff;border-right:1px solid var(--bd);padding:1.2rem .9rem;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:.2rem .5rem 1.2rem}
+.sb-brand .lg{width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center}
+.nv{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:none;background:none;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--cz);cursor:pointer;font-family:inherit;text-align:left;margin-bottom:2px}
+.nv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
+.nv:hover{background:var(--fundo);color:var(--tx)}
+.nv.on{background:linear-gradient(90deg,rgba(34,205,181,.14),rgba(121,44,245,.10));color:var(--rx);font-weight:700}
+.nv .ch{margin-left:auto;width:14px;height:14px;transition:transform .15s}
+.nv.open .ch{transform:rotate(90deg)}
+.sub{display:none;margin:0 0 4px 20px;padding-left:10px;border-left:2px solid var(--bd)}
+.sub.open{display:block}
+.sub .nv{font-size:13px;padding:7px 10px}
+.sb-foot{margin-top:auto;padding-top:1rem}
+.sb-user{display:flex;align-items:center;gap:10px;padding:.7rem;border:1px solid var(--bd);border-radius:12px;background:var(--fundo)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-user b{font-size:13px;color:var(--mar);display:block}.sb-user small{font-size:11px;color:var(--cz)}
+.tb{display:flex;align-items:center;gap:12px;padding:.8rem 1.6rem;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.tb-menu{display:none;background:none;border:none;cursor:pointer}
+.tb-search{flex:1;max-width:460px;position:relative}
+.tb-search input{width:100%;padding:9px 14px 9px 36px;border:1px solid var(--bd);border-radius:10px;background:var(--fundo);font-size:13px;outline:none;font-family:inherit}
+.tb-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--cz);fill:none;stroke-width:1.8}
+.tb-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--cz);border:1px solid var(--bd);border-radius:5px;padding:1px 5px;background:#fff}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.ib svg{width:17px;height:17px;stroke:var(--cz);fill:none;stroke-width:1.8}
+.ib i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--rx)}
+.cd{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:1.2rem;box-shadow:0 2px 10px rgba(23,23,47,.03)}
+.cd h3{font-size:14.5px;font-weight:700;color:var(--mar);margin-bottom:.9rem;display:flex;align-items:center;justify-content:space-between}
+.cd h3 a{font-size:12px;color:var(--rx);font-weight:600;cursor:pointer}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem}
+.k{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:1.1rem;display:flex;gap:12px;align-items:center}
+.k .ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.k .ico svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.k small{font-size:12px;color:var(--cz);display:block}.k b{font-size:26px;color:var(--mar);letter-spacing:-.5px}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;margin-bottom:1rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;color:var(--cz);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--bd);text-transform:uppercase;letter-spacing:.04em}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--bd);color:var(--tx)}
+.tbl tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.p-af{background:#EFEFF7;color:#55556b}.p-an{background:#E6F2FD;color:#2576b8}.p-co{background:#DFF8F3;color:#0e9a85}.p-at{background:#FDE8EA;color:#c9283a}
+.tabs{display:flex;gap:4px;margin-bottom:.8rem}
+.tabs button{border:none;background:none;padding:6px 12px;border-radius:8px;font-size:12.5px;color:var(--cz);cursor:pointer;font-weight:600;font-family:inherit}
+.tabs button.on{background:rgba(121,44,245,.1);color:var(--rx)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal div{min-height:58px;border:1px solid var(--bd);border-radius:8px;padding:4px 6px;font-size:11px;color:var(--cz);background:#fff}
+.cal .h{min-height:auto;border:none;background:none;text-align:center;font-weight:600}
+.cal .t{border-color:var(--tq);background:rgba(34,205,181,.08)}
+.cal span.ev{display:block;font-size:10px;background:rgba(121,44,245,.12);color:var(--rx);border-radius:4px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-s .cal div{min-height:34px}
+.ph{text-align:center;padding:3rem 1rem;color:var(--cz)}.ph .ic{width:54px;height:54px;border-radius:16px;background:var(--fundo);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.ph .ic svg{width:24px;height:24px;stroke:var(--rx);fill:none;stroke-width:1.8}
+.ph h3{color:var(--mar);font-size:16px;margin-bottom:.4rem;display:block}
+.tag-soon{font-size:10px;font-weight:700;background:rgba(121,44,245,.1);color:var(--rx);padding:2px 7px;border-radius:10px;margin-left:6px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.qa button{display:flex;align-items:center;gap:8px;padding:.8rem;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--tx);font-family:inherit;text-align:left}
+.qa button:hover{border-color:var(--tq);background:rgba(34,205,181,.05)}
+.qa svg{width:17px;height:17px;stroke:var(--rx);fill:none;stroke-width:1.8}
+.bar{height:8px;background:#EFEFF7;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grad)}
+
+@media(max-width:1000px){.kp{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:860px){.lg-left{display:none}.lg-right{background:#fff}.sb{position:fixed;left:-260px;z-index:30;transition:left .2s;box-shadow:4px 0 24px rgba(0,0,0,.1)}.sb.open{left:0}.tb-menu{display:block}.tb-search{display:none}}
+.sb-brand b{font-size:17px;color:var(--mar);letter-spacing:-.3px}
+.sb-brand small{display:block;font-size:10px;color:var(--cz)}
+.rowc{display:flex;align-items:center;gap:10px;padding:6px 0}
+.cal span.ev.d{background:rgba(34,205,181,.18);color:#0e9a85}
+.row-click{cursor:pointer}.row-click:hover{background:var(--fundo)}
+
 </style>
 </head>
 <body>
@@ -473,16 +588,26 @@ body.app-active .hub{max-width:none;min-height:100vh;border-radius:0;box-shadow:
 
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
-  <div class="login-eyebrow">Hub Operacional</div>
-  <div class="login-title">Aclon Hub</div>
-  <div class="login-sub">Acesse com suas credenciais</div>
-  <div class="login-card">
-    <label>Usuário</label>
-    <input type="text" id="loginUser" placeholder="Seu usuário"/>
-    <label>Senha</label>
-    <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
-    <button class="login-btn" onclick="doLogin()">Entrar</button>
-    <div class="login-error" id="loginError">Usuário ou senha incorretos.</div>
+  <div class="lg-blob" style="width:420px;height:420px;background:#22CDB5;left:-120px;top:-100px"></div>
+  <div class="lg-blob" style="width:480px;height:480px;background:#792CF5;right:-140px;bottom:-160px"></div>
+  <div class="lg-left">
+    <div class="lg-logo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16M8 14h8"/></svg></div>
+    <div class="lg-title">Aclon Hub</div>
+    <div class="lg-sub">Operações &amp; Pessoas</div>
+    <div class="lg-bar"></div>
+    <div class="lg-desc">Nosso espaço interno para organizar rotinas, processos e a gestão da equipe.</div>
+  </div>
+  <div class="lg-right">
+    <div class="lg-card">
+      <h2>Acesse o Hub</h2><p class="s">Entre com suas credenciais.</p>
+      <label>Usuário</label>
+      <div class="lg-f"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="loginUser" placeholder="Seu usuário" autocomplete="username"/></div>
+      <label>Senha</label>
+      <div class="lg-f"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/><button class="eye" type="button" onclick="togglePass()" aria-label="Mostrar senha"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <label class="lg-chk"><input type="checkbox" id="lgRem"/> Lembrar meu acesso</label>
+      <button class="login-btn lg-btn" onclick="doLogin()">Entrar →</button>
+      <div class="login-error" id="loginError">Usuário ou senha incorretos.</div>
+    </div>
   </div>
 </div>
 
@@ -491,58 +616,24 @@ body.app-active .hub{max-width:none;min-height:100vh;border-radius:0;box-shadow:
 <div class="app-shell">
 
   <!-- SIDEBAR -->
-  <aside class="app-sidebar">
-    <div class="app-logo">Aclon Hub</div>
-    <nav class="app-nav">
-      <button class="app-nav-item app-nav-flat" id="navitem-calendario" onclick="irParaCalendario()">
-        <span>Calendário</span>
-      </button>
-      <div class="app-nav-group">
-        <button class="app-nav-item" onclick="toggleNavGroup('prod')">
-          <span>Produtividade</span><span class="app-nav-chevron" id="navchev-prod">›</span>
-        </button>
-        <div class="app-nav-sub" id="navsub-prod">
-          <button class="app-nav-subitem" id="navsub-prod-kanban" onclick="irParaProd('kanban')">Kanban</button>
-          <button class="app-nav-subitem" id="navsub-prod-dashboard" onclick="irParaProd('dashboard')">Dashboard</button>
-        </div>
-      </div>
-      <div class="app-nav-group">
-        <button class="app-nav-item" onclick="toggleNavGroup('calc')">
-          <span>Calculadoras</span><span class="app-nav-chevron" id="navchev-calc">›</span>
-        </button>
-        <div class="app-nav-sub" id="navsub-calc">
-          <button class="app-nav-subitem" id="navsub-calc-ml" onclick="irParaCalc('ml')">Mercado Livre</button>
-          <button class="app-nav-subitem" id="navsub-calc-sh" onclick="irParaCalc('sh')">Shopee</button>
-          <button class="app-nav-subitem" id="navsub-calc-az" onclick="irParaCalc('az')">Amazon</button>
-        </div>
-      </div>
-      <div class="app-nav-group" id="navgroup-gestao" style="display:none">
-        <button class="app-nav-item" onclick="toggleNavGroup('gestao')">
-          <span>Gestão de Pessoas</span><span class="app-nav-chevron" id="navchev-gestao">›</span>
-        </button>
-        <div class="app-nav-sub" id="navsub-gestao">
-          <button class="app-nav-subitem" id="navsub-gestao-colaboradores" onclick="irParaGestao('colaboradores')">Colaboradores</button>
-          <button class="app-nav-subitem" id="navsub-gestao-funcionario" onclick="irParaGestao('funcionario')">Funcionário do Mês</button>
-          <button class="app-nav-subitem" id="navsub-gestao-feedbacks" onclick="irParaGestao('feedbacks')">Feedbacks</button>
-        </div>
-      </div>
-    </nav>
-    <div class="app-sidebar-user">
-      <div class="app-user-name" id="topUser"></div>
-      <div class="app-user-role" id="topUserRole"></div>
-      <button class="app-logout-btn" onclick="doLogout()">Sair</button>
-    </div>
+  <aside class="sb" id="sidebar">
+    <div class="sb-brand"><div class="lg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L12 4l8 16M8 14h8"/></svg></div><div><b>Aclon Hub</b><small>Operações &amp; Pessoas</small></div></div>
+    <nav id="nav"><button class="nv" data-nav="home" data-r="adm,lider,col" onclick="irParaHome()"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Visão Geral</span></button><div data-r="adm,lider,col"><button class="nv" data-g="prod" onclick="toggleNavGroup('prod')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/></svg><span>Processos</span><svg viewBox="0 0 24 24" class="ch"><path d="M9 6l6 6-6 6"/></svg></button><div class="sub" id="navsub-prod"><button class="nv" data-nav="prod:kanban" data-r="adm,lider" onclick="irParaProd('kanban')"><span>Demandas</span></button><button class="nv" data-nav="prod:minhas" data-r="adm,lider,col" onclick="irMinhasDemandas()"><span>Minhas Demandas</span></button><button class="nv" data-nav="soon:sol" data-r="adm,lider,col" onclick="irParaSoon('sol')"><span>Solicitações</span></button><button class="nv" data-nav="soon:flx" data-r="adm,lider,col" onclick="irParaSoon('flx')"><span>Fluxos e Rotinas</span></button><button class="nv" data-nav="prod:dashboard" data-r="adm,lider,col" onclick="irParaProd('dashboard')"><span>SLA e Prazos</span></button></div></div><div data-r="adm,lider,col"><button class="nv" data-g="calc" onclick="toggleNavGroup('calc')"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.5-.5-2.2z"/></svg><span>Ferramentas</span><svg viewBox="0 0 24 24" class="ch"><path d="M9 6l6 6-6 6"/></svg></button><div class="sub" id="navsub-calc"><button class="nv" data-nav="calc:ml" data-r="adm,lider,col" onclick="irParaCalc('ml')"><span>Mercado Livre</span></button><button class="nv" data-nav="calc:sh" data-r="adm,lider,col" onclick="irParaCalc('sh')"><span>Shopee</span></button><button class="nv" data-nav="calc:az" data-r="adm,lider,col" onclick="irParaCalc('az')"><span>Amazon</span></button></div></div><div data-r="adm"><button class="nv" data-g="gestao" onclick="toggleNavGroup('gestao')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Gestão de Pessoas</span><svg viewBox="0 0 24 24" class="ch"><path d="M9 6l6 6-6 6"/></svg></button><div class="sub" id="navsub-gestao"><button class="nv" data-nav="gestao:colaboradores" data-r="adm" onclick="irParaGestao('colaboradores')"><span>Minha Equipe</span></button><button class="nv" data-nav="soon:fer" data-r="adm" onclick="irParaSoon('fer')"><span>Férias e Ausências</span></button><button class="nv" data-nav="gestao:feedbacks" data-r="adm" onclick="irParaGestao('feedbacks')"><span>Feedbacks</span></button><button class="nv" data-nav="gestao:funcionario" data-r="adm" onclick="irParaGestao('funcionario')"><span>Funcionário do Mês</span></button><button class="nv" data-nav="soon:pdi" data-r="adm" onclick="irParaSoon('pdi')"><span>Desenvolvimento (PDI)</span></button></div></div><button class="nv" data-nav="cal" data-r="adm,lider,col" onclick="irParaCalendario()"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Calendário</span></button><button class="nv" data-nav="soon:rel" data-r="adm,lider,col" onclick="irParaSoon('rel')"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Relatórios</span></button><button class="nv" data-nav="soon:kb" data-r="adm,lider,col" onclick="irParaSoon('kb')"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg><span>Base de Conhecimento</span></button><button class="nv" data-nav="soon:adm" data-r="adm" onclick="irParaSoon('adm')"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>ADM</span></button></nav>
+    <div class="sb-foot"><div class="sb-user"><div class="av" id="sbAv">AH</div><div style="min-width:0"><b id="topUser"></b><small id="topUserRole"></small></div></div>
+      <button class="app-logout-btn" style="margin-top:.6rem;width:100%;color:var(--cz);background:#fff;border:1px solid var(--bd);padding:8px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12px" onclick="doLogout()">Sair</button></div>
   </aside>
 
   <main class="app-main">
-    <div class="app-topbar-mini">
-      <span class="filial-badge-top" id="topFilialBadge">GMC SP</span>
-    </div>
+    <header class="tb">
+      <button class="tb-menu" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#25253B" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="tb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="gSearch" placeholder="Buscar no hub…" onkeydown="if(event.key==='Enter')gSearch(this.value)"/><kbd>Ctrl K</kbd></div>
+      <div class="tb-r"><span class="filial-badge-top" id="topFilialBadge">GMC SP</span><div class="ib" title="Alertas" onclick="irParaHome()"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg><i class="off" id="bellDot"></i></div><div class="ib" title="Base de Conhecimento" onclick="irParaSoon('kb')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></div></div>
+    </header>
 
   <!-- ══════════════════════════════════════════════════════════ -->
   <!-- TELA CALENDÁRIO (padrão ao abrir) -->
   <!-- ══════════════════════════════════════════════════════════ -->
-  <div class="mkt-panel active" id="mp-calendario">
+  <div class="mkt-panel" id="mp-calendario">
     <div class="content" id="calendarioContent">
       <div class="prod-empty">Carregando...</div>
     </div>
@@ -1152,6 +1243,9 @@ body.app-active .hub{max-width:none;min-height:100vh;border-radius:0;box-shadow:
     </div>
   </div>
 
+  <div class="mkt-panel active" id="mp-home"><div class="content" id="homeContent"><div class="prod-empty">Carregando...</div></div></div>
+  <div class="mkt-panel" id="mp-soon"><div class="content" id="soonContent"></div></div>
+
   </main>
 </div><!-- /app-shell -->
 </div><!-- /main-screen -->
@@ -1301,14 +1395,14 @@ function aplicarSessaoLogada(user,senha){
   st.isAdm=user.isAdm; st.isLider=!!user.isLider; st.userName=user.nome; st.usuario=user.usuario; st.setor=user.setor; st.senha=senha;
   document.getElementById('topUser').textContent=st.userName;
   document.getElementById('topUserRole').textContent=st.isAdm?'Administradora':(st.isLider?'Líder':(SETOR_LB[st.setor]?SETOR_LB[st.setor][0]:''));
-  document.getElementById('navgroup-gestao').style.display=st.isAdm?'':'none';
+  aplicarPerfilMenu();
   document.getElementById('loginScreen').style.display='none';
   document.getElementById('mainScreen').style.display='block';
   document.body.classList.add('app-active');
   try{sessionStorage.setItem('aclon_session',JSON.stringify({usuario:user.usuario,senha}));}catch(e){}
-  ativarModulo('calendario');
-  renderCalendario();
-  atualizarSidebarAtiva();
+  document.getElementById('sbAv').textContent=(st.isAdm?'AD':st.userName.slice(0,2).toUpperCase());
+  prodView=(st.isAdm||st.isLider)?'kanban':'kanban';
+  irParaHome();
 }
 
 async function doLogin(){
@@ -1328,6 +1422,7 @@ async function doLogin(){
   }
   btn.disabled=false;btn.style.opacity=1;
   if(!d.ok){err.style.display='block';err.textContent=d.erro||'Usuário ou senha incorretos.';return;}
+  try{if(document.getElementById('lgRem').checked)localStorage.setItem('aclon_last',user);else localStorage.removeItem('aclon_last');}catch(e){}
   aplicarSessaoLogada(d.user,pass);
   await fetchUsers();
 }
@@ -1353,7 +1448,9 @@ async function tentarRestaurarSessao(){
   }
 }
 tentarRestaurarSessao();
+try{const l=localStorage.getItem('aclon_last');if(l){document.getElementById('loginUser').value=l;document.getElementById('lgRem').checked=true;}}catch(e){}
 
+function togglePass(){const i=document.getElementById('loginPass');i.type=i.type==='password'?'text':'password';}
 function doLogout(){
   document.getElementById('loginScreen').style.display='flex';
   document.getElementById('mainScreen').style.display='none';
@@ -1369,17 +1466,25 @@ function doLogout(){
   prodFiltroColaborador=null;
 }
 
-/* ── NAVEGAÇÃO TELAS PRINCIPAIS (sidebar) ── */
-let navGroupsAbertos={calc:true,prod:false,gestao:false};
+/* ── NAVEGAÇÃO TELAS PRINCIPAIS (sidebar por perfil) ── */
+let navGroupsAbertos={prod:true,calc:false,gestao:false};
 let gestaoView='colaboradores';
+let soonKey=null;
+const MODULOS=['home','calendario','calc','prod','gestao','soon'];
 
+function aplicarPerfilMenu(){
+  solTab=null;solCache=[];
+  const role=st.isAdm?'adm':(st.isLider?'lider':'col');
+  document.querySelectorAll('#nav [data-r]').forEach(el=>{el.style.display=el.dataset.r.split(',').includes(role)?'':'none';});
+}
 function ativarModulo(mod){
-  ['calendario','calc','prod','gestao'].forEach(m=>{
+  MODULOS.forEach(m=>{
     const p=document.getElementById('mp-'+m);
     if(p) p.classList.toggle('active',m===mod);
   });
   st.mod=mod;
   document.getElementById('topFilialBadge').style.display=mod==='calc'?'':'none';
+  document.getElementById('sidebar').classList.remove('open');
 }
 function switchMkt(mod){
   ativarModulo(mod);
@@ -1387,19 +1492,20 @@ function switchMkt(mod){
   if(mod==='gestao') renderGestao();
   if(mod==='calendario') renderCalendario();
   atualizarSidebarAtiva();
+  window.scrollTo(0,0);
 }
 function toggleNavGroup(grupo){
   navGroupsAbertos[grupo]=!navGroupsAbertos[grupo];
   atualizarSidebarAtiva();
 }
-function irParaCalendario(){
-  switchMkt('calendario');
-}
+function irParaHome(){ativarModulo('home');renderHome();atualizarSidebarAtiva();window.scrollTo(0,0);}
+function irParaCalendario(){switchMkt('calendario');}
 function irParaCalc(mkt){
   ativarModulo('calc');
   switchCalcMkt(mkt);
   navGroupsAbertos.calc=true;
   atualizarSidebarAtiva();
+  window.scrollTo(0,0);
 }
 function irParaProd(view){
   ativarModulo('prod');
@@ -1407,36 +1513,325 @@ function irParaProd(view){
   navGroupsAbertos.prod=true;
   renderProd();
   atualizarSidebarAtiva();
+  window.scrollTo(0,0);
 }
+function irMinhasDemandas(){irParaProd((st.isAdm||st.isLider)?'minhas':'kanban');}
 function irParaGestao(view){
   ativarModulo('gestao');
   gestaoView=view;
   navGroupsAbertos.gestao=true;
   renderGestao();
   atualizarSidebarAtiva();
+  window.scrollTo(0,0);
+}
+function irParaSoon(k){
+  ativarModulo('soon');
+  soonKey=k;
+  if(k==='fer'||k==='pdi') navGroupsAbertos.gestao=true;
+  if(k==='sol'||k==='flx') navGroupsAbertos.prod=true;
+  renderSoon();
+  atualizarSidebarAtiva();
+  window.scrollTo(0,0);
+}
+function navAtual(){
+  const m=st.mod;
+  if(m==='home')return 'home';
+  if(m==='calendario')return 'cal';
+  if(m==='calc')return 'calc:'+st.mkt;
+  if(m==='gestao')return 'gestao:'+gestaoView;
+  if(m==='soon')return 'soon:'+soonKey;
+  if(m==='prod'){
+    if(prodView==='dashboard')return 'prod:dashboard';
+    if(st.isAdm||st.isLider)return prodView==='minhas'?'prod:minhas':'prod:kanban';
+    return 'prod:minhas';
+  }
+  return '';
 }
 function atualizarSidebarAtiva(){
-  ['calc','prod','gestao'].forEach(g=>{
+  ['prod','calc','gestao'].forEach(g=>{
     const sub=document.getElementById('navsub-'+g);
-    const chev=document.getElementById('navchev-'+g);
-    if(sub) sub.classList.toggle('open',navGroupsAbertos[g]);
-    if(chev) chev.classList.toggle('open',navGroupsAbertos[g]);
+    const btn=document.querySelector('#nav [data-g="'+g+'"]');
+    if(sub) sub.classList.toggle('open',!!navGroupsAbertos[g]);
+    if(btn) btn.classList.toggle('open',!!navGroupsAbertos[g]);
   });
-  const calItem=document.getElementById('navitem-calendario');
-  if(calItem) calItem.classList.toggle('active',st.mod==='calendario');
-  ['ml','sh','az'].forEach(m=>{
-    const el=document.getElementById('navsub-calc-'+m);
-    if(el) el.classList.toggle('active',st.mod==='calc'&&st.mkt===m);
-  });
-  ['kanban','dashboard'].forEach(v=>{
-    const el=document.getElementById('navsub-prod-'+v);
-    if(el) el.classList.toggle('active',st.mod==='prod'&&prodView===v);
-  });
-  ['colaboradores','funcionario','feedbacks'].forEach(v=>{
-    const el=document.getElementById('navsub-gestao-'+v);
-    if(el) el.classList.toggle('active',st.mod==='gestao'&&gestaoView===v);
-  });
+  const cur=navAtual();
+  document.querySelectorAll('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===cur));
 }
+
+/* ── BUSCA (Ctrl+K) ── */
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    const s=document.getElementById('gSearch');
+    if(s&&document.getElementById('mainScreen').style.display==='block')s.focus();
+  }
+});
+function gSearch(v){
+  v=(v||'').trim().toLowerCase(); if(!v)return;
+  const role=st.isAdm?'adm':(st.isLider?'lider':'col');
+  const alvo=[...document.querySelectorAll('#nav .nv[data-nav]')].find(b=>b.dataset.r.split(',').includes(role)&&b.textContent.trim().toLowerCase().includes(v));
+  if(alvo){alvo.click();document.getElementById('gSearch').value='';}
+  else if(/pre[cç]o|calc/.test(v)) irParaCalc('ml');
+}
+
+/* ── ÍCONES (Visão Geral) ── */
+const AHIC={
+ chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ alr:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.5-.5-2.2z"/>',
+ proc:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/>',
+ cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+ rep:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ kb:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+ ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+ flow:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H13a3 3 0 0 1 3 3v.5M8.5 18H13a3 3 0 0 0 3-3v-.5"/>',
+ adm:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
+};
+const ahIco=n=>`<svg viewBox="0 0 24 24">${AHIC[n]||''}</svg>`;
+function ahPill(c){
+  const hoje=hojeISO();
+  if(c.status!=='concluido'&&c.prazo&&c.prazo<hoje)return '<span class="pill p-at">Atrasada</span>';
+  if(c.status==='fazendo')return '<span class="pill p-an">Fazendo</span>';
+  if(c.status==='concluido')return '<span class="pill p-co">Concluída</span>';
+  return '<span class="pill p-af">A fazer</span>';
+}
+function ahSetorLabel(id){return SETOR_LB[id]?SETOR_LB[id][0]:(id||'');}
+
+/* ── VISÃO GERAL ── */
+function ahCalMini(escopoAbertos){
+  const t=new Date(),y=t.getFullYear(),m=t.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  const evs=calendarioCache.filter(eventoVisivel).concat(feriasComoEventos());
+  let h=['D','S','T','Q','Q','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+Array(first).fill('<div style="border:none;background:none"></div>').join('');
+  for(let d=1;d<=days;d++){
+    const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const ne=evs.filter(e=>e.data<=iso&&iso<=(e.dataFim||e.data)).length;
+    const nd=escopoAbertos.filter(c=>c.prazo===iso).length;
+    h+=`<div class="${d===t.getDate()?'t':''}">${d}${ne?`<span class="ev" title="Eventos">${ne}</span>`:''}${nd?`<span class="ev d" title="Entregas">${nd}</span>`:''}</div>`;
+  }
+  return `<div class="cal">${h}</div><div style="font-size:11px;color:var(--cz);margin-top:.6rem"><span class="ev" style="display:inline;padding:1px 6px">n</span> eventos &nbsp; <span class="ev d" style="display:inline;padding:1px 6px">n</span> entregas</div>`;
+}
+async function renderHome(){
+  const el=document.getElementById('homeContent');
+  el.innerHTML='<div class="prod-empty">Carregando...</div>';
+  try{await Promise.all([fetchUsers(),fetchCards(),fetchCalendario()]);}
+  catch(e){el.innerHTML='<div class="prod-empty">Não consegui carregar os dados agora. Tente novamente em instantes.</div>';return;}
+  try{await solApi({acao:'listar'});}catch(e){solCache=[];}
+  if(st.mod!=='home')return;
+  const hoje=hojeISO(),mes=inicioMesISO();
+  const gestor=st.isAdm||st.isLider;
+  const escopo=gestor?cardsCache:cardsCache.filter(c=>c.responsavel===st.usuario);
+  const abertos=escopo.filter(c=>c.status!=='concluido');
+  const conc=escopo.filter(c=>c.status==='concluido'&&c.concluidoEm&&c.concluidoEm>=mes).length;
+  const fazendo=escopo.filter(c=>c.status==='fazendo').length;
+  const atrasadas=abertos.filter(c=>c.prazo&&c.prazo<hoje);
+  const vencendo=cardsVencendoEmBreve(escopo);
+  const base=conc+abertos.length;
+  const prod=base?Math.round(conc/base*100)+'%':'—';
+  const k=(cor,ic,l,v)=>`<div class="k"><div class="ico" style="background:${cor}">${ahIco(ic)}</div><div><small>${l}</small><b>${v}</b></div></div>`;
+
+  const prox=abertos.filter(c=>c.prazo).sort((a,b)=>a.prazo<b.prazo?-1:(a.prazo>b.prazo?1:0)).slice(0,6);
+  const rows=prox.map(c=>`<tr class="row-click" onclick="abrirDetalheCard('${c.id}')"><td><b style="font-weight:600">${escHtml(c.titulo)}</b><div style="font-size:11px;color:var(--cz)">${escHtml(nomeDoUsuario(c.responsavel)||'—')}${c.setor?' · '+escHtml(ahSetorLabel(c.setor)):''}</div></td><td>${fmtDataCard(c.prazo)}</td><td>${ahPill(c)}</td></tr>`).join('')
+    ||'<tr><td colspan="3" style="color:var(--cz)">Nenhuma entrega com prazo pendente.</td></tr>';
+
+  const ferias=feriasComoEventos();
+  const ausentes=ferias.filter(e=>e.data<=hoje&&hoje<=(e.dataFim||e.data)).map(e=>e.titulo);
+  const pessoas=gestor?usersCache.filter(u=>u.usuario!=='adm'):usersCache.filter(u=>u.setor===st.setor&&!u.lider);
+  const eqH=pessoas.slice(0,7).map(u=>{
+    const n=cardsCache.filter(c=>c.responsavel===u.usuario&&c.status!=='concluido').length;
+    return `<div class="rowc"><div class="av" style="width:30px;height:30px;font-size:11px">${escHtml(u.nome.slice(0,2).toUpperCase())}</div><div style="flex:1;font-size:13px;min-width:0"><b style="font-weight:600">${escHtml(u.nome)}</b><div style="font-size:11px;color:var(--cz)">${escHtml(ahSetorLabel(u.setor))}</div></div><span class="pill p-af">${n} aberta${n===1?'':'s'}</span></div>`;
+  }).join('')||'<span style="color:var(--cz);font-size:13px">—</span>';
+  const ausH=ausentes.length?`<div style="font-size:12px;color:var(--cz);margin-top:.6rem;border-top:1px solid var(--bd);padding-top:.6rem">Ausentes hoje: <b style="font-weight:600;color:var(--tx)">${ausentes.map(escHtml).join(', ')}</b></div>`:'';
+
+  const novas=gestor?[]:cardsNovos(escopo);
+  const solPend=solCache.filter(x=>x.status==='a_fazer'&&(gestor||x.setorDestino===st.setor)).length;
+  const aten=[...atrasadas.map(c=>[c,'atraso']),...vencendo.map(c=>[c,'breve'])].slice(0,5);
+  const atenH=(solPend?`<div class="row-click" onclick="irParaSoon('sol')" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)">📥 <b style="font-weight:600">${solPend} solicitaç${solPend===1?'ão':'ões'}</b> ${gestor?'aguardando atendimento':'para o seu setor'}</div>`:'')+(novas.length?`<div style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)">🆕 <b style="font-weight:600">${novas.length} nova${novas.length===1?'':'s'} demanda${novas.length===1?'':'s'}</b> pra você</div>`:'')
+    +aten.map(([c,t])=>`<div class="row-click" onclick="abrirDetalheCard('${c.id}')" style="padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px"><b style="font-weight:600">${escHtml(c.titulo)}</b><div style="font-size:11px;color:var(--cz)">${t==='atraso'?'<span class="pill p-at">Atrasada</span>':'Vence em breve'} · ${fmtDataCard(c.prazo)}${gestor?' · '+escHtml(nomeDoUsuario(c.responsavel)||''):''}</div></div>`).join('')
+    ||((novas.length||solPend)?'':'<span style="color:var(--cz);font-size:13px">Nada urgente por aqui 🎉</span>');
+
+  const qa=[['Preço ML','tool',"irParaCalc('ml')"],['Preço Shopee','tool',"irParaCalc('sh')"],['Preço Amazon','tool',"irParaCalc('az')"],['Minhas demandas','proc',"irMinhasDemandas()"],['SLA e Prazos','clk',"irParaProd('dashboard')"],['Calendário','cal',"irParaCalendario()"]];
+  const nome=st.isAdm?'Administradora':st.userName.split(' ')[0];
+  const dataTxt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const dot=document.getElementById('bellDot'); if(dot)dot.classList.toggle('off',!atrasadas.length);
+
+  el.innerHTML=`
+  <div class="pg-h"><div><h1>Olá, ${escHtml(nome)} 👋</h1><p>${dataTxt.charAt(0).toUpperCase()+dataTxt.slice(1)} · resumo rápido ${gestor?'da operação':'do seu trabalho'}</p></div></div>
+  <div class="kp">
+    ${k('linear-gradient(135deg,#22CDB5,#14a893)','chk','Concluídas no mês',conc)}
+    ${k('linear-gradient(135deg,#55A9E9,#2f84c8)','clk','Em andamento',fazendo)}
+    ${k('linear-gradient(135deg,#ff7a8a,#d93a4f)','alr','Atrasadas',atrasadas.length)}
+    ${k('linear-gradient(135deg,#792CF5,#5a16d4)','up','Produtividade do mês',prod)}
+  </div>
+  <div class="g2">
+    <div class="cd"><h3>Próximas entregas <a onclick="irMinhasDemandas()">Ver demandas</a></h3>
+      <table class="tbl"><thead><tr><th>Demanda</th><th>Prazo</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="cd"><h3>Calendário da Operação <a onclick="irParaCalendario()">Abrir</a></h3>${ahCalMini(abertos)}</div>
+  </div>
+  <div class="g3">
+    <div class="cd"><h3>${gestor?'Minha equipe':'Meu setor'} ${st.isAdm?'<a onclick="irParaGestao(\'colaboradores\')">Ver</a>':''}</h3>${eqH}${ausH}</div>
+    <div class="cd"><h3>Atenção <a onclick="irParaProd('dashboard')">SLA e Prazos</a></h3>${atenH}</div>
+    <div class="cd"><h3>Acesso rápido</h3><div class="qa">${qa.map(q=>`<button onclick="${q[2]}">${ahIco(q[1])}${q[0]}</button>`).join('')}</div></div>
+  </div>`;
+}
+
+/* ── MINHAS DEMANDAS (adm / líder) ── */
+function renderProdMinhas(el){
+  const cards=cardsCache.filter(c=>c.responsavel===st.usuario);
+  const cols=STATUS_COLS.map(col=>{
+    const cc=ordenarPorPrioridade(cards.filter(c=>c.status===col.id));
+    return `<div><div class="kanban-col-title">${col.label} <span class="count">${cc.length}</span></div><div class="kanban-cards" ondragover="event.preventDefault()" ondrop="dragCardDrop(event,'${col.id}')">${cc.length?cc.map(c=>renderKcard(c)).join(''):'<div class="prod-empty">Vazio</div>'}</div></div>`;
+  }).join('');
+  el.innerHTML=`
+    <div class="prod-toolbar"><div class="adm-title" style="border:none;margin:0;padding:0;">Minhas demandas</div>
+    ${st.isAdm?'':`<button class="btn-primary" onclick="abrirNovaDemanda('${st.setor}','${st.usuario}')">+ Nova demanda</button>`}</div>
+    ${(st.isAdm&&!cards.length)?'<div class="prod-placeholder">Você não tem demandas atribuídas.<br>Para ver e criar demandas da equipe, use <b>Demandas</b>.</div>':''}
+    <div class="kanban-cols">${cols}</div>`;
+}
+
+/* ── PÁGINAS "EM BREVE" / FLUXOS / FÉRIAS ── */
+const SOON_CFG={
+  pdi:['Desenvolvimento (PDI)','Plano de Desenvolvimento Individual, integrado aos feedbacks.','Será desenvolvido na etapa de Gestão de Pessoas.','ppl'],
+ rel:['Relatórios','','Aqui ficarão os relatórios por setor (formato e periodicidade em definição). Para o colaborador: relatório do seu setor e prazo de entrega.','rep'],
+ kb:['Base de Conhecimento','Informações e referências sobre as contas dos marketplaces.','Em breve.','kb'],
+ adm:['ADM','Funções administrativas.','Outras funções administrativas serão adicionadas aqui.','adm']
+};
+async function renderSoon(){
+  const el=document.getElementById('soonContent');
+  const k=soonKey;
+  if(k==='sol'){return renderSolicitacoes();}
+  if(k==='flx'){
+    el.innerHTML='<div class="prod-empty">Carregando...</div>';
+    try{await fetchTemplates();}catch(e){}
+    if(soonKey!=='flx')return;
+    const tipoLb={diario:'Diário',semanal:'Semanal',quinzenal:'Quinzenal',esporadica:'Esporádica'};
+    const gestor=st.isAdm||st.isLider;
+    const setores=SETORES_PROD.filter(s=>gestor||s.id===st.setor);
+    const blocos=setores.map(s=>{
+      const ts=templatesCache.filter(t=>t.setor===s.id);
+      if(!ts.length)return '';
+      return `<div class="cd" style="margin-bottom:1rem"><h3>${escHtml(s.label)}</h3>${ts.map(t=>`<div style="display:flex;justify-content:space-between;gap:1rem;padding:9px 0;border-bottom:1px solid var(--bd)"><div><b style="font-size:13.5px;font-weight:600">${escHtml(t.titulo)}</b>${t.descricao?`<div style="font-size:12px;color:var(--cz)">${escHtml(t.descricao)}</div>`:''}</div><span class="pill p-an" style="height:fit-content">${tipoLb[t.tipo]||escHtml(t.tipo||'')}</span></div>`).join('')}</div>`;
+    }).join('');
+    el.innerHTML=`<div class="pg-h"><div><h1>Fluxos e Rotinas</h1><p>Rotinas recorrentes${gestor?' de todos os setores':' do seu setor'}. Para aplicar uma rotina, use a coluna "Demanda do Mês" no kanban.</p></div></div>
+      ${blocos||'<div class="cd ph"><p>Nenhuma rotina cadastrada ainda.</p></div>'}
+      <div class="cd ph"><div class="ic"><svg viewBox="0 0 24 24">${AHIC.flow}</svg></div><h3>POPs <span class="tag-soon">EM BREVE</span></h3><p>Procedimentos Operacionais Padrão serão vinculados a cada fluxo.</p></div>`;
+    return;
+  }
+  if(k==='fer'){
+    el.innerHTML='<div class="prod-empty">Carregando...</div>';
+    try{await fetchUsers();}catch(e){}
+    if(soonKey!=='fer')return;
+    const hoje=hojeISO();
+    const lista=feriasComoEventos().filter(e=>(e.dataFim||e.data)>=hoje).sort((a,b)=>a.data<b.data?-1:1);
+    el.innerHTML=`<div class="pg-h"><div><h1>Férias e Ausências</h1><p>Períodos cadastrados em Minha Equipe (editar colaborador). Também aparecem no Calendário.</p></div></div>
+      <div class="cd">${lista.length?`<table class="tbl"><thead><tr><th>Colaborador</th><th>Período</th></tr></thead><tbody>${lista.map(e=>`<tr><td><b style="font-weight:600">${escHtml(e.titulo)}</b></td><td>${fmtDataCompleta(e.data)}${e.dataFim?' a '+fmtDataCompleta(e.dataFim):''}</td></tr>`).join('')}</tbody></table>`:'<span style="color:var(--cz);font-size:13px">Nenhuma férias futura cadastrada.</span>'}</div>`;
+    return;
+  }
+  const c=SOON_CFG[k]; if(!c){el.innerHTML='';return;}
+  el.innerHTML=`<div class="pg-h"><div><h1>${c[0]}</h1><p>${c[1]}</p></div></div>
+    <div class="cd ph"><div class="ic"><svg viewBox="0 0 24 24">${AHIC[c[3]]||''}</svg></div><h3>${c[0]} <span class="tag-soon">EM BREVE</span></h3><p>${c[2]}</p></div>`;
+}
+
+/* ── SOLICITAÇÕES ENTRE SETORES ── */
+let solCache=[];
+let solTab=null;
+const SOL_PRIO={urgente:'Urgente',alta:'Alta',media:'Média',baixa:'Baixa'};
+function solAuth(){return st.isAdm?{senha_adm:st.senha}:{usuario:st.usuario,senha:st.senha};}
+async function solApi(corpo){
+  const r=await api('/api/solicitacoes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...solAuth(),...corpo})});
+  if(!r||r.error||!r.ok)throw new Error((r&&r.error)||'erro');
+  solCache=r.solicitacoes||[];
+  return solCache;
+}
+function solPodeOperar(s){return st.isAdm||st.isLider||s.setorDestino===st.setor;}
+function solPodeExcluir(s){return st.isAdm||st.isLider||(s.criadoPorUsuario===st.usuario&&s.status==='a_fazer');}
+function solSetorLb(id){const x=SETORES_PROD.find(s=>s.id===id);return x?x.label:ahSetorLabel(id);}
+function solCard(s){
+  const atrasada=s.prazo&&s.prazo<hojeISO()&&s.status!=='concluido';
+  const op=solPodeOperar(s);
+  const resp=s.responsavel?nomeDoUsuario(s.responsavel):'';
+  return `<div class="kcard${atrasada?' overdue':''}" ${op?`draggable="true" ondragstart="solDragStart(event,'${s.id}')"`:''} style="${op?'cursor:grab;':''}">
+    <div class="kcard-tipo">${escHtml(solSetorLb(s.setorOrigem))} → <b>${escHtml(solSetorLb(s.setorDestino))}</b></div>
+    <div class="kcard-top"><span class="kcard-title">${escHtml(s.titulo)}</span><span class="prio prio-${s.prioridade}">${SOL_PRIO[s.prioridade]||''}</span></div>
+    ${s.descricao?`<div class="kcard-desc">${escHtml(s.descricao)}</div>`:''}
+    <div class="kcard-foot"><div>
+      <div class="kcard-resp">Pedido por ${escHtml(s.criadoPor||'—')}${resp?' · Atende: '+escHtml(resp):''}</div>
+      ${s.prazo?`<div class="kcard-prazo${atrasada?' late':''}">Prazo ${fmtDataCard(s.prazo)}</div>`:''}
+    </div></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:8px">
+      ${op?`<select onchange="solMover('${s.id}',this.value)" style="font-size:11.5px;padding:3px 6px;border:1px solid var(--border2);border-radius:8px;background:#fff">${STATUS_COLS.map(c=>`<option value="${c.id}"${c.id===s.status?' selected':''}>${c.label}</option>`).join('')}</select>`:''}
+      ${solPodeExcluir(s)?`<button class="btn-cancel" style="padding:3px 8px;font-size:11px" onclick="solExcluir('${s.id}')">Excluir</button>`:''}
+    </div>
+  </div>`;
+}
+async function renderSolicitacoes(){
+  const el=document.getElementById('soonContent');
+  el.innerHTML='<div class="prod-empty">Carregando...</div>';
+  try{await solApi({acao:'listar'});}
+  catch(e){
+    if(soonKey!=='sol')return;
+    el.innerHTML=`<div class="pg-h"><div><h1>Solicitações</h1></div></div><div class="cd ph"><h3>Não foi possível carregar</h3><p>A API de solicitações não respondeu. Confirme que o arquivo <code>api/solicitacoes.js</code> foi publicado junto com o hub e tente de novo.</p></div>`;
+    return;
+  }
+  if(soonKey!=='sol')return;
+  const gestor=st.isAdm||st.isLider;
+  if(!solTab||(!gestor&&solTab==='todas'))solTab=gestor?'todas':'recebidas';
+  const lista=solCache.filter(s=>solTab==='todas'?true:solTab==='enviadas'?s.criadoPorUsuario===st.usuario:(gestor?true:s.setorDestino===st.setor));
+  const abertasDestino=id=>solCache.filter(s=>s.setorDestino===id&&s.status!=='concluido').length;
+  const fluxo=SETORES_PROD.map(s=>`<span class="pill ${abertasDestino(s.id)?'p-an':'p-af'}" style="margin:0 6px 6px 0">${escHtml(s.label)} · ${abertasDestino(s.id)} em aberto</span>`).join('');
+  const tabs=[['recebidas',gestor?'Recebidas':'Para o meu setor'],['enviadas','Enviadas por mim']].concat(gestor?[['todas','Todas']]:[])
+    .map(t=>`<button class="prod-sub-tab${solTab===t[0]?' active':''}" onclick="solTab='${t[0]}';renderSolicitacoes()">${t[1]}</button>`).join('');
+  const cols=STATUS_COLS.map(col=>{
+    const cc=ordenarPorPrioridade(lista.filter(s=>s.status===col.id));
+    const drop=`ondragover="event.preventDefault()" ondrop="solDrop(event,'${col.id}')"`;
+    return `<div><div class="kanban-col-title">${col.label} <span class="count">${cc.length}</span></div><div class="kanban-cards" ${drop}>${cc.length?cc.map(solCard).join(''):'<div class="prod-empty">Vazio</div>'}</div></div>`;
+  }).join('');
+  el.innerHTML=`
+    <div class="prod-toolbar"><div><div class="adm-title" style="border:none;margin:0;padding:0;">Solicitações entre setores</div>
+      <div style="font-size:12.5px;color:var(--text2);margin-top:3px">${gestor?'Você vê as solicitações de todos os setores.':'Você vê o que foi pedido ao seu setor e o que você pediu. Os demais setores não veem seus pedidos.'}</div></div>
+      <button class="btn-primary" onclick="abrirNovaSolicitacao()">+ Nova solicitação</button></div>
+    <div style="margin-bottom:1rem"><div class="section-label" style="margin-top:0">Fluxo entre setores</div>${fluxo}</div>
+    <div class="prod-sub-tabs" style="margin-bottom:1.2rem">${tabs}</div>
+    <div class="kanban-cols" style="grid-template-columns:repeat(3,1fr)">${cols}</div>`;
+}
+function abrirNovaSolicitacao(){
+  const gestor=st.isAdm||st.isLider;
+  const destinos=SETORES_PROD.filter(s=>gestor||s.id!==st.setor);
+  document.getElementById('modalNovaDemandaContainer').innerHTML=`
+    <div class="modal-overlay open"><div class="modal">
+      <h3>Nova solicitação</h3>
+      <label>Para qual setor?</label>
+      <select id="slDestino">${destinos.map(s=>`<option value="${s.id}">${escHtml(s.label)}</option>`).join('')}</select>
+      <label>Título</label><input id="slTitulo" type="text"/>
+      <label>Descrição (opcional)</label><textarea id="slDescricao" rows="3"></textarea>
+      <label>Prioridade</label>
+      <select id="slPrio"><option value="urgente">Urgente</option><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select>
+      <label>Prazo desejado</label><input id="slPrazo" type="date" value="${hojeISO()}"/>
+      <div style="font-size:11.5px;color:var(--text2);margin-top:8px">Só o setor escolhido, os líderes e a administração veem este pedido.</div>
+      <div class="modal-btns"><button class="btn-cancel" onclick="fecharNovaDemanda()">Cancelar</button><button class="btn-confirm" onclick="criarSolicitacao()">Enviar</button></div>
+    </div></div>`;
+}
+async function criarSolicitacao(){
+  const titulo=document.getElementById('slTitulo').value.trim();
+  if(!titulo){alert('Informe o título.');return;}
+  try{
+    await solApi({acao:'criar',novo:{titulo,descricao:document.getElementById('slDescricao').value.trim(),setorDestino:document.getElementById('slDestino').value,prioridade:document.getElementById('slPrio').value,prazo:document.getElementById('slPrazo').value||null}});
+  }catch(e){alert('Não foi possível enviar a solicitação.');return;}
+  fecharNovaDemanda();
+  if(!(st.isAdm||st.isLider))solTab='enviadas';
+  renderSolicitacoes();
+}
+async function solMover(id,status){
+  try{await solApi({acao:'mover',id,status});}catch(e){alert('Sem permissão para mover esta solicitação.');}
+  renderSolicitacoes();
+}
+async function solExcluir(id){
+  if(!confirm('Excluir esta solicitação?'))return;
+  try{await solApi({acao:'excluir',id});}catch(e){alert('Não foi possível excluir.');}
+  renderSolicitacoes();
+}
+let solDragId=null;
+function solDragStart(e,id){solDragId=id;e.dataTransfer.effectAllowed='move';}
+function solDrop(e,status){e.preventDefault();if(solDragId){const id=solDragId;solDragId=null;solMover(id,status);}}
 
 /* ── CALENDÁRIO ── */
 let calendarioCache=[];
@@ -2773,7 +3168,8 @@ async function renderProd(){
   const el=document.getElementById('prodContent');
   el.innerHTML='<div class="prod-empty">Carregando...</div>';
   await Promise.all([fetchUsers(),fetchCards(),fetchTemplates()]);
-  if(st.isAdm||st.isLider) renderProdAdmin(el);
+  if((st.isAdm||st.isLider)&&prodView==='minhas') renderProdMinhas(el);
+  else if(st.isAdm||st.isLider) renderProdAdmin(el);
   else renderProdColaborador(el);
 }
 
