@@ -1952,7 +1952,7 @@ async function renderCalendario(){
       </div>
       <div style="display:flex;gap:8px;">
         ${st.isAdm?'<button class="btn-sm" onclick="exportarCalendarioExcel()">Exportar Excel</button>':''}
-        ${podeGerir?'<button class="btn-primary" onclick="abrirNovoEventoCalendario()">+ Evento</button>':''}
+        ${podeGerir?'<button class="btn-primary" onclick="abrirNovoEventoCalendario()">+ Evento</button> <button class="btn-primary" style="background:var(--blue,#2576b8)" onclick="abrirHomeOfficeTodos()">🏠 Home Office de todos</button>':''}
       </div>
     </div>
     <div class="cal-legenda">
@@ -2023,6 +2023,40 @@ function exportarCalendarioExcel(){
 
 let evEditandoId=null;
 
+function abrirHomeOfficeTodos(){
+  document.getElementById('modalCalendarioContainer').innerHTML=`
+    <div class="modal-overlay open" id="modalHOTodos"><div class="modal">
+      <h3>Home Office de todos</h3>
+      <div style="font-size:12.5px;color:var(--text2);margin-bottom:6px">Marca o time inteiro em home office no calendário, em um clique.</div>
+      <label>Primeiro dia</label><input id="hoIni" type="date" value="${hojeISO()}"/>
+      <label>Último dia (igual ao primeiro se for um dia só)</label><input id="hoFim" type="date" value="${hojeISO()}"/>
+      <label style="display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:500"><input type="checkbox" id="hoSemFds" style="width:auto;margin:0" checked/> Pular sábados e domingos</label>
+      <label>Observação (opcional)</label><textarea id="hoObs" rows="2"></textarea>
+      <div class="modal-btns"><button class="btn-cancel" onclick="fecharEventoCalendario()">Cancelar</button><button class="btn-confirm" onclick="salvarHomeOfficeTodos()">Marcar</button></div>
+    </div></div>`;
+}
+async function salvarHomeOfficeTodos(){
+  const ini=document.getElementById('hoIni').value, fim=document.getElementById('hoFim').value||ini;
+  const semFds=document.getElementById('hoSemFds').checked;
+  const obs=document.getElementById('hoObs').value.trim();
+  if(!ini){alert('Informe o primeiro dia.');return;}
+  if(fim<ini){alert('O último dia não pode ser antes do primeiro.');return;}
+  const dias=[];
+  for(let d=new Date(ini+'T12:00:00');d<=new Date(fim+'T12:00:00');d.setDate(d.getDate()+1)){
+    const dow=d.getDay();
+    if(semFds&&(dow===0||dow===6))continue;
+    dias.push(d.toISOString().slice(0,10));
+  }
+  if(!dias.length){alert('Nenhum dia útil no período.');return;}
+  if(dias.length>31){alert('Escolha no máximo 31 dias por vez.');return;}
+  const auth=st.isAdm?{senha_adm:st.senha}:{usuario:st.usuario,senha:st.senha};
+  for(const data of dias){
+    await api('/api/calendario',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,novo:{data,tipo:'home_office',titulo:'Todos em Home Office',setores:['geral'],observacao:obs}})});
+  }
+  fecharEventoCalendario();
+  await fetchCalendario();
+  renderCalendario();
+}
 function abrirNovoEventoCalendario(){
   evEditandoId=null;
   renderModalEvento(null);
@@ -2058,8 +2092,8 @@ function renderModalEvento(ev){
           <div id="evColaboradorWrap" style="display:none;">
             <label>Colaborador</label>
             <select id="evColaboradorHO">
-              <option value="__todos__"${ev&&ev.titulo==='Todos'?' selected':''}>Todos (time inteiro)</option>
-              ${SETORES_PROD.map(s=>`<option value="__setor__:${s.id}"${ev&&ev.titulo==='Equipe '+s.label?' selected':''}>Equipe ${escHtml(s.label)} (setor inteiro)</option>`).join('')}
+              <option value="__todos__"${ev&&(ev.titulo==='Todos'||ev.titulo==='Todos em Home Office')?' selected':''}>Todos (time inteiro)</option>
+              ${SETORES_PROD.map(s=>`<option value="__setor__:${s.id}"${ev&&(ev.titulo==='Equipe '+s.label||ev.titulo==='Equipe '+s.label+' em Home Office')?' selected':''}>Equipe ${escHtml(s.label)} (setor inteiro)</option>`).join('')}
               ${usersCache.map(u=>`<option value="${u.usuario}"${ev&&ev.titulo===u.nome?' selected':''}>${escHtml(u.nome)}</option>`).join('')}
             </select>
           </div>
@@ -2150,8 +2184,8 @@ async function salvarEventoCalendario(){
   let titulo;
   if(tipo==='home_office'){
     const v=document.getElementById('evColaboradorHO').value;
-    if(v==='__todos__'){titulo='Todos';}
-    else if(v.startsWith('__setor__:')){const sId=v.split(':')[1];const sInfo=SETORES_PROD.find(x=>x.id===sId);titulo=sInfo?'Equipe '+sInfo.label:'';}
+    if(v==='__todos__'){titulo='Todos em Home Office';}
+    else if(v.startsWith('__setor__:')){const sId=v.split(':')[1];const sInfo=SETORES_PROD.find(x=>x.id===sId);titulo=sInfo?'Equipe '+sInfo.label+' em Home Office':'';}
     else{const u=usersCache.find(x=>x.usuario===v);titulo=u?u.nome:'';}
   }else{
     titulo=document.getElementById('evTitulo').value.trim();
