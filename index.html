@@ -2057,7 +2057,11 @@ function renderModalEvento(ev){
           </div>
           <div id="evColaboradorWrap" style="display:none;">
             <label>Colaborador</label>
-            <select id="evColaboradorHO">${usersCache.map(u=>`<option value="${u.usuario}"${ev&&ev.titulo===u.nome?' selected':''}>${escHtml(u.nome)}</option>`).join('')}</select>
+            <select id="evColaboradorHO">
+              <option value="__todos__"${ev&&ev.titulo==='Todos'?' selected':''}>Todos (time inteiro)</option>
+              ${SETORES_PROD.map(s=>`<option value="__setor__:${s.id}"${ev&&ev.titulo==='Equipe '+s.label?' selected':''}>Equipe ${escHtml(s.label)} (setor inteiro)</option>`).join('')}
+              ${usersCache.map(u=>`<option value="${u.usuario}"${ev&&ev.titulo===u.nome?' selected':''}>${escHtml(u.nome)}</option>`).join('')}
+            </select>
           </div>
           <label>Setores</label>
           <div style="margin-bottom:1rem;">
@@ -2074,7 +2078,7 @@ function renderModalEvento(ev){
 
         <div id="evCamposFerias" style="display:none;">
           <label>Colaborador</label>
-          <select id="evFeriasColaborador">${usersCache.map(u=>`<option value="${u.usuario}">${escHtml(u.nome)}</option>`).join('')}</select>
+          <select id="evFeriasColaborador"><option value="__todos__">Todos (time inteiro)</option>${usersCache.map(u=>`<option value="${u.usuario}">${escHtml(u.nome)}</option>`).join('')}</select>
           <label>Início</label>
           <input id="evFeriasInicio" type="date"/>
           <label>Fim</label>
@@ -2129,7 +2133,14 @@ async function salvarEventoCalendario(){
     const fim=document.getElementById('evFeriasFim').value;
     if(!colaborador||!inicio||!fim){alert('Preencha colaborador, início e fim.');return;}
     if(fim<inicio){alert('A data de fim não pode ser antes do início.');return;}
-    await api('/api/users',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,usuario:colaborador,feriasAdd:{inicio,fim}})});
+    if(colaborador==='__todos__'){
+      if(!confirm('Registrar este período de férias para TODOS os '+usersCache.length+' colaboradores?'))return;
+      for(const u of usersCache){
+        await api('/api/users',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,usuario:u.usuario,feriasAdd:{inicio,fim}})});
+      }
+    }else{
+      await api('/api/users',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,usuario:colaborador,feriasAdd:{inicio,fim}})});
+    }
     fecharEventoCalendario();
     await fetchUsers();
     renderCalendario();
@@ -2138,8 +2149,10 @@ async function salvarEventoCalendario(){
 
   let titulo;
   if(tipo==='home_office'){
-    const u=usersCache.find(x=>x.usuario===document.getElementById('evColaboradorHO').value);
-    titulo=u?u.nome:'';
+    const v=document.getElementById('evColaboradorHO').value;
+    if(v==='__todos__'){titulo='Todos';}
+    else if(v.startsWith('__setor__:')){const sId=v.split(':')[1];const sInfo=SETORES_PROD.find(x=>x.id===sId);titulo=sInfo?'Equipe '+sInfo.label:'';}
+    else{const u=usersCache.find(x=>x.usuario===v);titulo=u?u.nome:'';}
   }else{
     titulo=document.getElementById('evTitulo').value.trim();
   }
